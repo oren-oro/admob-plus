@@ -8,6 +8,7 @@ struct AMBEvents {
     static let adClick = "admob.ad.click"
     static let adDismiss = "admob.ad.dismiss"
     static let adImpression = "admob.ad.impression"
+    static let adPaid = "admob.ad.paid"
     static let adLoad = "admob.ad.load"
     static let adLoadFail = "admob.ad.loadfail"
     static let adReward = "admob.ad.reward"

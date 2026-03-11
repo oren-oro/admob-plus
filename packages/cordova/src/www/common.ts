@@ -16,6 +16,7 @@ export enum Events {
   adClick = "admob.ad.click",
   adDismiss = "admob.ad.dismiss",
   adImpression = "admob.ad.impression",
+  adPaid = "admob.ad.paid",
   adLoad = "admob.ad.load",
   adLoadFail = "admob.ad.loadfail",
   adReward = "admob.ad.reward",
