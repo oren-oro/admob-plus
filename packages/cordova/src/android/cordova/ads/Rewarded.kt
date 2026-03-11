@@ -6,6 +6,7 @@ import com.google.android.gms.ads.AdError
 import com.google.android.gms.ads.FullScreenContentCallback
 import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.rewarded.RewardItem
+import com.google.android.gms.ads.AdValue
 import com.google.android.gms.ads.rewarded.RewardedAd
 import com.google.android.gms.ads.rewarded.RewardedAdLoadCallback
 import com.google.android.gms.ads.rewarded.ServerSideVerificationOptions
@@ -45,6 +46,13 @@ class Rewarded(ctx: ExecuteContext) : AdBase(ctx) {
                 val ssv = buildServerSideVerificationOptions(initOpts)
                 if (ssv != null) {
                     mAd!!.setServerSideVerificationOptions(ssv)
+                }
+                mAd!!.onPaidEventListener = com.google.android.gms.ads.OnPaidEventListener { adValue ->
+                    emit(Events.AD_PAID, mapOf(
+                        "valueMicros" to adValue.valueMicros,
+                        "currencyCode" to adValue.currencyCode,
+                        "precision" to adValue.precisionType
+                    ))
                 }
                 mAd!!.fullScreenContentCallback = object : FullScreenContentCallback() {
                     override fun onAdDismissedFullScreenContent() {

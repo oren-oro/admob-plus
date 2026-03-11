@@ -18,6 +18,7 @@ object Events {
     const val AD_CLICK = "admob.ad.click"
     const val AD_DISMISS = "admob.ad.dismiss"
     const val AD_IMPRESSION = "admob.ad.impression"
+    const val AD_PAID = "admob.ad.paid"
     const val AD_LOAD = "admob.ad.load"
     const val AD_LOAD_FAIL = "admob.ad.loadfail"
     const val AD_REWARD = "admob.ad.reward"

@@ -25,6 +25,14 @@ class AMBRewarded: AMBAdBase, GADFullScreenContentDelegate {
             self.mAd = ad
             ad?.fullScreenContentDelegate = self
             ad?.serverSideVerificationOptions = ctx.optGADServerSideVerificationOptions()
+            ad?.paidEventHandler = { adValue in
+                let valueMicros = adValue.value.multiplying(byPowerOf10: 6).int64Value
+                self.emit(AMBEvents.adPaid, [
+                    "valueMicros": valueMicros,
+                    "currencyCode": adValue.currencyCode,
+                    "precision": adValue.precision.rawValue
+                ])
+            }
 
             self.emit(AMBEvents.adLoad)
 
